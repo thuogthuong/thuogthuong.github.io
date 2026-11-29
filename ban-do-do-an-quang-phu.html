@@ -11,7 +11,7 @@
   header { background: #f36c14; color: #fff; padding: 14px 16px 12px; text-align: center; }
   header h1 { margin: 0; font-size: 22px; letter-spacing: .3px; }
   header p { margin: 4px 0 0; font-size: 13.5px; color: #ffe7d2; }
-  #map { height: 62vh; min-height: 340px; width: 100%; }
+  #map { height: 72vh; min-height: 340px; width: 100%; background: #fff8ec; }
   .wrap { max-width: 760px; margin: 0 auto; padding: 14px 14px 28px; }
   h2 { font-size: 16px; color: #c14e00; margin: 18px 0 8px; text-transform: uppercase; }
   .shop { background: #fff; border: 1px solid #f3d9bd; border-left: 5px solid #f36c14; border-radius: 8px; padding: 10px 12px; margin-bottom: 10px; }
@@ -96,13 +96,15 @@
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
-  var map = L.map('map', { minZoom: 14, maxZoom: 17 }).setView([12.8295, 108.0830], 14);
+  var map = L.map('map', { maxZoom: 17 });
   // Nền bản đồ là ẢNH TĨNH đặt ngay trên cùng web (thuogthuong.github.io) — không phụ thuộc
   // máy chủ OpenStreetMap bên ngoài (vốn bị chặn trên một số mạng/trình duyệt).
-  var mapBounds = [[12.801088, 108.050537], [12.854649, 108.105469]];
+  var mapBounds = [[12.801088, 108.039551], [12.854649, 108.116455]];
   L.imageOverlay('ban-do-nen-quang-phu.jpg', mapBounds, {
     attribution: '© OpenStreetMap contributors'
   }).addTo(map);
+  map.fitBounds(mapBounds);
+  map.setMinZoom(map.getBoundsZoom(mapBounds));
   map.setMaxBounds(mapBounds);
 
   var shops = [
