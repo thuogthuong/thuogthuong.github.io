@@ -96,16 +96,31 @@
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
-  var map = L.map('map', { maxZoom: 17 });
+  var map = L.map('map', { maxZoom: 17, zoomSnap: 0, zoomDelta: 0.5 });
   // Nền bản đồ là ẢNH TĨNH đặt ngay trên cùng web (thuogthuong.github.io) — không phụ thuộc
   // máy chủ OpenStreetMap bên ngoài (vốn bị chặn trên một số mạng/trình duyệt).
   var mapBounds = [[12.801088, 108.039551], [12.854649, 108.116455]];
   L.imageOverlay('ban-do-nen-quang-phu.jpg', mapBounds, {
     attribution: '© OpenStreetMap contributors'
   }).addTo(map);
-  map.fitBounds(mapBounds);
-  map.setMinZoom(map.getBoundsZoom(mapBounds));
+  // Căn kiểu "phủ kín khung" (cover): zoom đủ lớn để ảnh bản đồ lấp đầy khung theo cả
+  // chiều ngang lẫn chiều cao — không còn dải trống hai bên trên màn hình rộng.
+  function coverZoom() {
+    var size = map.getSize();
+    var sw = map.project(L.latLng(mapBounds[0][0], mapBounds[0][1]), 0);
+    var ne = map.project(L.latLng(mapBounds[1][0], mapBounds[1][1]), 0);
+    var w0 = Math.abs(ne.x - sw.x), h0 = Math.abs(sw.y - ne.y);
+    return Math.max(Math.log2(size.x / w0), Math.log2(size.y / h0));
+  }
+  var cz = coverZoom();
+  map.setView([12.82787, 108.07800], cz);
+  map.setMinZoom(cz);
   map.setMaxBounds(mapBounds);
+  window.addEventListener('resize', function () {
+    var z2 = coverZoom();
+    map.setMinZoom(z2);
+    if (map.getZoom() < z2) map.setZoom(z2);
+  });
 
   var shops = [
     {
