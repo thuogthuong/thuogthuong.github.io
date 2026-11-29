@@ -18,7 +18,7 @@
   .shop b { font-size: 15.5px; }
   .shop .meta { font-size: 13.5px; color: #6d5136; margin-top: 3px; line-height: 1.45; }
   .shop a { color: #c14e00; font-weight: 600; text-decoration: none; }
-  .badge { display: inline-block; background: #c8280a; color: #fff; border-radius: 50%; width: 22px; height: 22px; line-height: 22px; text-align: center; font-size: 13px; font-weight: 700; margin-right: 6px; vertical-align: 1px; }
+  .badge { display: inline-block; background: #fff; border: 1.5px solid #f36c14; border-radius: 50%; width: 26px; height: 26px; line-height: 24px; text-align: center; font-size: 15px; margin-right: 6px; vertical-align: 2px; }
   .approx { display: inline-block; background: #fff1de; color: #a35a12; border: 1px solid #f0cf9e; font-size: 11.5px; border-radius: 20px; padding: 1px 8px; margin-left: 6px; vertical-align: 2px; }
   .note { font-size: 12.5px; color: #8a7358; line-height: 1.5; }
   .leaflet-popup-content { font-size: 14px; line-height: 1.5; }
@@ -35,14 +35,14 @@
   <h2>Quán có ghim trên bản đồ</h2>
 
   <div class="shop">
-    <span class="badge">1</span><b>Ủn Foody</b><span class="approx">vị trí tương đối</span>
+    <span class="badge">🧋</span><b>Ủn Foody</b><span class="approx">vị trí tương đối</span>
     <div class="meta">Trà sữa, mì trộn, chân gà sốt Thái, tré trộn — Combo chân gà sốt Thái + tré trộn 90K<br>
     📍 138 Tỉnh Lộ 8, Quảng Phú (ghim tại đoạn Tỉnh Lộ 8 trong thị trấn)<br>
     📞 <a href="tel:0345487456">0345 487 456</a> / <a href="tel:0935742266">0935 742 266</a></div>
   </div>
 
   <div class="shop">
-    <span class="badge">2</span><b>Thu Trang Vũ</b><span class="approx">vị trí tương đối</span>
+    <span class="badge">🥤</span><b>Thu Trang Vũ</b><span class="approx">vị trí tương đối</span>
     <div class="meta">Yến tươi chưng 40K/hũ, mua 10 tặng 1<br>
     📍 76 CưHlam, Quảng Phú (ghim tại khu vực thị trấn Quảng Phú)<br>
     📞 <a href="tel:0944555544">0944 555 544</a></div>
@@ -51,23 +51,23 @@
   <h2>Chưa rõ địa chỉ — shop comment bổ sung để lên bản đồ</h2>
 
   <div class="shop">
-    <b>Bánh Xèo Cô Lệ</b>
+    <span class="badge">🍽️</span><b>Bánh Xèo Cô Lệ</b>
     <div class="meta">Bánh xèo 45K, bánh khọt 20K — ship quanh huyện Cư M'gar<br>
     📞 <a href="tel:0946075374">0946 075 374</a></div>
   </div>
 
   <div class="shop">
-    <b>BEO ăn vặt</b>
+    <span class="badge">🌭</span><b>BEO ăn vặt</b>
     <div class="meta">Bánh tráng, ăn vặt, trà sữa — ship Quảng Phú, Eapok, Cư Suê, Quảng Tiến, KCN Tân An</div>
   </div>
 
   <div class="shop">
-    <b>Na An</b>
+    <span class="badge">🎂</span><b>Na An</b>
     <div class="meta">Bánh sinh nhật — miễn phí ship</div>
   </div>
 
   <div class="shop">
-    <b>Nguyễn Hân</b>
+    <span class="badge">🌭</span><b>Nguyễn Hân</b>
     <div class="meta">Bánh tráng 25K</div>
   </div>
 
@@ -99,21 +99,21 @@
 
   var shops = [
     {
-      n: 1, lat: 12.83833, lon: 108.09134,
-      html: '<b>1. Ủn Foody</b> <i>(vị trí tương đối)</i><br>Trà sữa, mì trộn, chân gà sốt Thái, tré trộn — Combo 90K<br>📍 138 Tỉnh Lộ 8, Quảng Phú<br>📞 <a href="tel:0345487456">0345 487 456</a>'
+      ic: '🧋', lat: 12.83833, lon: 108.09134,
+      html: '<b>🧋 Ủn Foody</b> <i>(vị trí tương đối)</i><br>Trà sữa, mì trộn, chân gà sốt Thái, tré trộn — Combo 90K<br>📍 138 Tỉnh Lộ 8, Quảng Phú<br>📞 <a href="tel:0345487456">0345 487 456</a>'
     },
     {
-      n: 2, lat: 12.82050, lon: 108.07450,
-      html: '<b>2. Thu Trang Vũ</b> <i>(vị trí tương đối)</i><br>Yến tươi chưng 40K/hũ, mua 10 tặng 1<br>📍 76 CưHlam, Quảng Phú<br>📞 <a href="tel:0944555544">0944 555 544</a>'
+      ic: '🥤', lat: 12.82050, lon: 108.07450,
+      html: '<b>🥤 Thu Trang Vũ</b> <i>(vị trí tương đối)</i><br>Yến tươi chưng 40K/hũ, mua 10 tặng 1<br>📍 76 CưHlam, Quảng Phú<br>📞 <a href="tel:0944555544">0944 555 544</a>'
     }
   ];
 
   shops.forEach(function (s) {
     var icon = L.divIcon({
       className: '',
-      html: '<div style="background:#c8280a;color:#fff;border:2px solid #fff;border-radius:50%;width:30px;height:30px;line-height:26px;text-align:center;font-weight:700;font-size:15px;box-shadow:0 1px 5px rgba(0,0,0,.45)">' + s.n + '</div>',
-      iconSize: [30, 30],
-      iconAnchor: [15, 15]
+      html: '<div style="background:#fff;border:2.5px solid #f36c14;border-radius:50%;width:36px;height:36px;line-height:33px;text-align:center;font-size:20px;box-shadow:0 1px 6px rgba(0,0,0,.45)">' + s.ic + '</div>',
+      iconSize: [36, 36],
+      iconAnchor: [18, 18]
     });
     L.marker([s.lat, s.lon], { icon: icon }).addTo(map).bindPopup(s.html);
   });
