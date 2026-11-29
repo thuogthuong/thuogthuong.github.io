@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bản đồ đồ ăn Quảng Phú — Chợ online CưMgar</title>
+<title>Bản đồ Ẩm Thực CưMgar — Chợ online CưMgar</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
   * { box-sizing: border-box; }
@@ -27,7 +27,7 @@
 </head>
 <body>
 <header>
-  <h1>🗺️ BẢN ĐỒ ĐỒ ĂN QUẢNG PHÚ</h1>
+  <h1>🗺️ BẢN ĐỒ ẨM THỰC CƯMGAR</h1>
   <p>Chợ online CưMgar — chạm vào ghim để xem quán, phóng to / thu nhỏ thoải mái</p>
 </header>
 <div id="map"></div>
@@ -88,11 +88,14 @@
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
-  var map = L.map('map').setView([12.8295, 108.0830], 14);
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    maxZoom: 19,
+  var map = L.map('map', { minZoom: 14, maxZoom: 17 }).setView([12.8295, 108.0830], 14);
+  // Nền bản đồ là ẢNH TĨNH đặt ngay trên cùng web (thuogthuong.github.io) — không phụ thuộc
+  // máy chủ OpenStreetMap bên ngoài (vốn bị chặn trên một số mạng/trình duyệt).
+  var mapBounds = [[12.801088, 108.050537], [12.854649, 108.105469]];
+  L.imageOverlay('ban-do-nen-quang-phu.jpg', mapBounds, {
     attribution: '© OpenStreetMap contributors'
   }).addTo(map);
+  map.setMaxBounds(mapBounds);
 
   var shops = [
     {
