@@ -76,9 +76,9 @@
       <div class="tags"><span class="tagchip" data-filter="douong">🥤 Đồ uống</span><span class="tagchip" data-filter="anvat">🌭 Ăn Vặt</span><span class="tagchip" data-filter="quanan">🍽️ Quán ăn</span></div>
     </div>
     <div class="shop" data-tags="douong">
-      <span class="badge">🥤</span><b>Thu Trang Vũ</b><span class="approx">vị trí tương đối</span>
+      <span class="badge">🥤</span><b>Thu Trang Vũ</b><span class="approx">chưa rõ địa chỉ</span>
       <div class="meta">Yến tươi chưng 40K/hũ, mua 10 tặng 1<br>
-      📍 76 CưHlam, Quảng Phú (ghim tại khu vực thị trấn Quảng Phú)<br>
+      📍 76 CưHlam, Quảng Phú (chưa ghim lên bản đồ — chờ shop gửi vị trí đúng)<br>
       📞 <a href="tel:0944555544">0944 555 544</a></div>
       <div class="tags"><span class="tagchip" data-filter="douong">🥤 Đồ uống</span></div>
     </div>
@@ -149,8 +149,8 @@
   L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
     attribution: '© Esri, OpenStreetMap contributors'
   }).addTo(map);
-  // Khung nhìn mặc định ôm trọn CẢ 2 ghim (fitBounds theo màn hình thật, tối đa zoom 15)
-  map.fitBounds([[12.82050, 108.07450], [12.83833, 108.09134]], { padding: [45, 45], maxZoom: 15 });
+  // Khung nhìn mặc định: giữa thị trấn Quảng Phú (ghim Thu Trang Vũ đã bỏ 30/11 theo lệnh Vinh vì sai vị trí — chờ shop gửi vị trí đúng)
+  map.setView([12.82950, 108.08300], 14);
   map.setMaxBounds([[12.68, 107.92], [12.98, 108.24]]);
 
   // 1 quán có thể có NHIỀU tag — vd Ủn Foody vừa trà sữa, vừa ăn vặt, vừa quán ăn
@@ -159,11 +159,6 @@
       name: 'Ủn Foody', ic: '🧋', lat: 12.83833, lon: 108.09134,
       tags: ['douong','anvat','quanan'],
       html: '<b>🧋 Ủn Foody</b> <i>(vị trí tương đối)</i><br>Trà sữa, mì trộn, chân gà sốt Thái, tré trộn — Combo 90K<br>📍 138 Tỉnh Lộ 8, Quảng Phú<br>📞 <a href="tel:0345487456">0345 487 456</a>'
-    },
-    {
-      name: 'Thu Trang Vũ', ic: '🥤', lat: 12.82050, lon: 108.07450,
-      tags: ['douong'],
-      html: '<b>🥤 Thu Trang Vũ</b> <i>(vị trí tương đối)</i><br>Yến tươi chưng 40K/hũ, mua 10 tặng 1<br>📍 76 CưHlam, Quảng Phú<br>📞 <a href="tel:0944555544">0944 555 544</a>'
     }
   ];
 
