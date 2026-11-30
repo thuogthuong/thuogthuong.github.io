@@ -47,7 +47,7 @@
 <body>
 <header>
   <h1>🗺️ BẢN ĐỒ ẨM THỰC CƯMGAR</h1>
-  <p>Chợ online CưMgar — bấm vào loại quán bên dưới, bản đồ chỉ hiện đúng loại đó</p>
+  <p>Chợ online CưMgar — bấm vào mục bên dưới, bản đồ chỉ hiện đúng mục đó</p>
 </header>
 
 <div class="filters" id="filters">
@@ -55,11 +55,10 @@
   <div class="filter-row">
     <button class="filter-btn active" data-filter="all">✨ Tất cả</button>
     <button class="filter-btn" data-filter="quanan">🍽️ Quán ăn</button>
-    <button class="filter-btn" data-filter="trasua">🧋 Trà sữa</button>
     <button class="filter-btn" data-filter="douong">🥤 Đồ uống</button>
-    <button class="filter-btn" data-filter="anvat">🌭 Ăn vặt</button>
-    <button class="filter-btn" data-filter="banh">🎂 Bánh ngọt</button>
-    <button class="filter-btn" data-filter="cafe">☕ Cà phê</button>
+    <button class="filter-btn" data-filter="anvat">🌭 Ăn Vặt</button>
+    <button class="filter-btn" data-filter="batdongsan">🏠 Bất động sản</button>
+    <button class="filter-btn" data-filter="khac">📦 Khác</button>
   </div>
   <p class="filter-status" id="filterStatus"></p>
 </div>
@@ -68,20 +67,13 @@
 
 <div class="wrap" id="shopList">
   <div class="shop-group" data-group>
-    <h2>☕ Quán cà phê</h2>
-    <div class="shop" data-tags="cafe" data-placeholder="1">
-      <div class="meta">Chưa có quán cà phê nào trong danh sách — shop cà phê ở Quảng Phú đăng ký ở mục “Đăng ký quán của bạn” bên dưới nhé ạ.</div>
-    </div>
-  </div>
-
-  <div class="shop-group" data-group>
-    <h2>🧋 Trà sữa &amp; đồ uống</h2>
-    <div class="shop" data-tags="trasua douong anvat quanan">
+    <h2>🥤 Đồ uống</h2>
+    <div class="shop" data-tags="douong anvat quanan">
       <span class="badge">🧋</span><b>Ủn Foody</b><span class="approx">vị trí tương đối</span>
       <div class="meta">Trà sữa, mì trộn, chân gà sốt Thái, tré trộn — Combo chân gà sốt Thái + tré trộn 90K<br>
       📍 138 Tỉnh Lộ 8, Quảng Phú (ghim tại đoạn Tỉnh Lộ 8 trong thị trấn)<br>
       📞 <a href="tel:0345487456">0345 487 456</a> / <a href="tel:0935742266">0935 742 266</a></div>
-      <div class="tags"><span class="tagchip" data-filter="trasua">🧋 Trà sữa</span><span class="tagchip" data-filter="douong">🥤 Đồ uống</span><span class="tagchip" data-filter="anvat">🌭 Ăn vặt</span><span class="tagchip" data-filter="quanan">🍽️ Quán ăn</span></div>
+      <div class="tags"><span class="tagchip" data-filter="douong">🥤 Đồ uống</span><span class="tagchip" data-filter="anvat">🌭 Ăn Vặt</span><span class="tagchip" data-filter="quanan">🍽️ Quán ăn</span></div>
     </div>
     <div class="shop" data-tags="douong">
       <span class="badge">🥤</span><b>Thu Trang Vũ</b><span class="approx">vị trí tương đối</span>
@@ -103,67 +95,68 @@
   </div>
 
   <div class="shop-group" data-group>
-    <h2>🌭 Quán ăn vặt &amp; bánh</h2>
-    <div class="shop" data-tags="anvat trasua douong">
+    <h2>🌭 Ăn Vặt</h2>
+    <div class="shop" data-tags="anvat douong">
       <span class="badge">🌭</span><b>BEO ăn vặt</b><span class="approx">chưa rõ địa chỉ</span>
       <div class="meta">Bánh tráng, ăn vặt, trà sữa — ship Quảng Phú, Eapok, Cư Suê, Quảng Tiến, KCN Tân An</div>
-      <div class="tags"><span class="tagchip" data-filter="anvat">🌭 Ăn vặt</span><span class="tagchip" data-filter="trasua">🧋 Trà sữa</span></div>
+      <div class="tags"><span class="tagchip" data-filter="anvat">🌭 Ăn Vặt</span><span class="tagchip" data-filter="douong">🥤 Đồ uống</span></div>
     </div>
-    <div class="shop" data-tags="banh">
+    <div class="shop" data-tags="anvat">
       <span class="badge">🎂</span><b>Na An</b><span class="approx">chưa rõ địa chỉ</span>
       <div class="meta">Bánh sinh nhật — miễn phí ship</div>
-      <div class="tags"><span class="tagchip" data-filter="banh">🎂 Bánh ngọt</span></div>
+      <div class="tags"><span class="tagchip" data-filter="anvat">🌭 Ăn Vặt</span></div>
     </div>
     <div class="shop" data-tags="anvat">
       <span class="badge">🌭</span><b>Nguyễn Hân</b><span class="approx">chưa rõ địa chỉ</span>
       <div class="meta">Bánh tráng 25K</div>
-      <div class="tags"><span class="tagchip" data-filter="anvat">🌭 Ăn vặt</span></div>
+      <div class="tags"><span class="tagchip" data-filter="anvat">🌭 Ăn Vặt</span></div>
     </div>
   </div>
 
-  <h2>Đăng ký quán của bạn</h2>
+  <div class="shop-group" data-group>
+    <h2>🏠 Bất động sản</h2>
+    <div class="shop" data-tags="batdongsan" data-placeholder="1">
+      <div class="meta">Chưa có tin bất động sản nào được ghim — anh chị có nhà / đất ở Quảng Phú muốn lên bản đồ thì nhắn tin cho Page ở mục đăng ký bên dưới nhé ạ.</div>
+    </div>
+  </div>
+
+  <div class="shop-group" data-group>
+    <h2>📦 Khác</h2>
+    <div class="shop" data-tags="khac" data-placeholder="1">
+      <div class="meta">Chưa có mục khác nào — dịch vụ / mặt hàng khác muốn lên bản đồ thì nhắn tin cho Page ở mục đăng ký bên dưới nhé ạ.</div>
+    </div>
+  </div>
+
+  <h2>Đăng ký lên bản đồ</h2>
   <div class="shop" style="border-left-color:#c8280a">
-    <b>Shop bán đồ ăn ở Quảng Phú muốn lên bản đồ?</b>
-    <div class="meta">Đăng ký đủ 5 thông tin: <b>Tên quán + Món chính + Địa chỉ + SĐT + Giờ mở cửa (nếu có)</b>, kèm loại quán (quán ăn / trà sữa / ăn vặt / cà phê / bánh ngọt — 1 quán chọn nhiều loại cũng được). Admin nhận được sẽ ghim pin lên bản đồ theo đợt cập nhật nhé ạ.</div>
+    <b>Muốn lên bản đồ? Đăng ký qua Page — không đăng ký qua comment nhóm nữa</b>
+    <div class="meta">Bấm nút bên dưới, Messenger của Page <b>“Chợ online CưMgar”</b> sẽ mở ra — bà con <b>gửi tin nhắn vào hộp thư của Page</b> đủ các thông tin: <b>Tên quán / tin + Mục (Quán ăn / Đồ uống / Ăn Vặt / Bất động sản / Khác — chọn nhiều mục cũng được) + Địa chỉ + SĐT + Giờ mở cửa (nếu có)</b>. Admin nhận tin ngay trong hộp thư Page, gom lại và ghim lên bản đồ theo đợt cập nhật nhé ạ.</div>
     <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap">
-      <a href="https://www.facebook.com/groups/149477111813559" target="_blank" rel="noopener" style="background:#f36c14;color:#fff;padding:9px 14px;border-radius:8px;font-weight:700;font-size:14px;text-decoration:none">Comment đăng ký trong nhóm</a>
-      <a href="https://www.facebook.com/profile.php?id=61596646239839" target="_blank" rel="noopener" style="background:#fff;color:#c14e00;border:1.5px solid #f36c14;padding:9px 14px;border-radius:8px;font-weight:700;font-size:14px;text-decoration:none">Nhắn tin cho Page</a>
+      <a href="https://m.me/61596646239839" target="_blank" rel="noopener" style="background:#f36c14;color:#fff;padding:11px 16px;border-radius:8px;font-weight:700;font-size:15px;text-decoration:none">💬 Nhắn tin cho Page để đăng ký</a>
+      <a href="https://www.facebook.com/profile.php?id=61596646239839" target="_blank" rel="noopener" style="background:#fff;color:#c14e00;border:1.5px solid #f36c14;padding:11px 16px;border-radius:8px;font-weight:700;font-size:15px;text-decoration:none">Mở Page “Chợ online CưMgar”</a>
     </div>
   </div>
 
   <p class="note">Vị trí ghim mang tính tương đối theo địa chỉ shop cung cấp — bà con gọi điện cho quán để hỏi đường chính xác nhé ạ.<br>
-  Bản đồ nền: © OpenStreetMap contributors.</p>
+  Bản đồ nền: © Esri, OpenStreetMap contributors.</p>
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
-  var map = L.map('map', { maxZoom: 17, zoomSnap: 0, zoomDelta: 0.5 });
-  var mapBounds = [[12.801088, 108.039551], [12.854649, 108.116455]];
-  L.imageOverlay('ban-do-nen-quang-phu.jpg', mapBounds, {
-    attribution: '© OpenStreetMap contributors'
+  // Nền bản đồ TRỰC TIẾP từ Esri World Street Map — tải nét ở mọi mức zoom, không bị chặn
+  // trên mạng của bà con (đã kiểm chứng 30/11/2026; OpenStreetMap gốc bị chặn, ảnh tĩnh cũ bị mờ khi phóng to).
+  var map = L.map('map', { maxZoom: 18, minZoom: 13, zoomDelta: 0.5 });
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+    attribution: '© Esri, OpenStreetMap contributors'
   }).addTo(map);
-  function coverZoom() {
-    var size = map.getSize();
-    var sw = map.project(L.latLng(mapBounds[0][0], mapBounds[0][1]), 0);
-    var ne = map.project(L.latLng(mapBounds[1][0], mapBounds[1][1]), 0);
-    var w0 = Math.abs(ne.x - sw.x), h0 = Math.abs(sw.y - ne.y);
-    return Math.max(Math.log2(size.x / w0), Math.log2(size.y / h0));
-  }
-  var cz = coverZoom();
-  map.setView([12.82787, 108.07800], cz);
-  map.setMinZoom(cz);
-  map.setMaxBounds(mapBounds);
-  window.addEventListener('resize', function () {
-    var z2 = coverZoom();
-    map.setMinZoom(z2);
-    if (map.getZoom() < z2) map.setZoom(z2);
-  });
+  map.setView([12.82787, 108.07800], 15);
+  map.setMaxBounds([[12.68, 107.92], [12.98, 108.24]]);
 
   // 1 quán có thể có NHIỀU tag — vd Ủn Foody vừa trà sữa, vừa ăn vặt, vừa quán ăn
   var shops = [
     {
       name: 'Ủn Foody', ic: '🧋', lat: 12.83833, lon: 108.09134,
-      tags: ['trasua','douong','anvat','quanan'],
+      tags: ['douong','anvat','quanan'],
       html: '<b>🧋 Ủn Foody</b> <i>(vị trí tương đối)</i><br>Trà sữa, mì trộn, chân gà sốt Thái, tré trộn — Combo 90K<br>📍 138 Tỉnh Lộ 8, Quảng Phú<br>📞 <a href="tel:0345487456">0345 487 456</a>'
     },
     {
@@ -183,7 +176,7 @@
     s.marker = L.marker([s.lat, s.lon], { icon: icon }).bindPopup(s.html);
   });
 
-  var filterNames = { all:'Tất cả', quanan:'🍽️ Quán ăn', trasua:'🧋 Trà sữa', douong:'🥤 Đồ uống', anvat:'🌭 Ăn vặt', banh:'🎂 Bánh ngọt', cafe:'☕ Cà phê' };
+  var filterNames = { all:'Tất cả', quanan:'🍽️ Quán ăn', douong:'🥤 Đồ uống', anvat:'🌭 Ăn Vặt', batdongsan:'🏠 Bất động sản', khac:'📦 Khác' };
   var statusEl = document.getElementById('filterStatus');
 
   function applyFilter(tag) {
