@@ -149,7 +149,8 @@
   L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
     attribution: '© Esri, OpenStreetMap contributors'
   }).addTo(map);
-  map.setView([12.82787, 108.07800], 15);
+  // Khung nhìn mặc định ôm trọn CẢ 2 ghim (fitBounds theo màn hình thật, tối đa zoom 15)
+  map.fitBounds([[12.82050, 108.07450], [12.83833, 108.09134]], { padding: [45, 45], maxZoom: 15 });
   map.setMaxBounds([[12.68, 107.92], [12.98, 108.24]]);
 
   // 1 quán có thể có NHIỀU tag — vd Ủn Foody vừa trà sữa, vừa ăn vặt, vừa quán ăn
@@ -203,6 +204,10 @@
       var any = g.querySelector('.shop:not(.hidden)');
       g.classList.toggle('hidden', !any);
     });
+    // Căn lại khung nhìn theo các ghim đang hiện
+    var visible = shops.filter(function(s){ return tag === 'all' || s.tags.indexOf(tag) !== -1; });
+    if (visible.length === 1) { map.setView([visible[0].lat, visible[0].lon], 15); }
+    else if (visible.length > 1) { map.fitBounds(visible.map(function(s){ return [s.lat, s.lon]; }), { padding: [45, 45], maxZoom: 15 }); }
     if (tag === 'all') {
       statusEl.textContent = 'Đang hiện tất cả: ' + pinCount + ' ghim trên bản đồ • ' + listCount + ' quán trong danh sách';
     } else if (pinCount === 0) {
