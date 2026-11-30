@@ -116,23 +116,23 @@
   <div class="shop-group" data-group>
     <h2>🏠 Bất động sản</h2>
     <div class="shop" data-tags="batdongsan" data-placeholder="1">
-      <div class="meta">Chưa có tin bất động sản nào được ghim — anh chị có nhà / đất ở Quảng Phú muốn lên bản đồ thì nhắn tin cho Page ở mục đăng ký bên dưới nhé ạ.</div>
+      <div class="meta">Chưa có tin bất động sản nào được ghim — anh chị có nhà / đất ở Quảng Phú muốn lên bản đồ thì điền Form ở mục đăng ký bên dưới nhé ạ.</div>
     </div>
   </div>
 
   <div class="shop-group" data-group>
     <h2>📦 Khác</h2>
     <div class="shop" data-tags="khac" data-placeholder="1">
-      <div class="meta">Chưa có mục khác nào — dịch vụ / mặt hàng khác muốn lên bản đồ thì nhắn tin cho Page ở mục đăng ký bên dưới nhé ạ.</div>
+      <div class="meta">Chưa có mục khác nào — dịch vụ / mặt hàng khác muốn lên bản đồ thì điền Form ở mục đăng ký bên dưới nhé ạ.</div>
     </div>
   </div>
 
   <h2>Đăng ký lên bản đồ</h2>
   <div class="shop" style="border-left-color:#c8280a">
-    <b>Muốn lên bản đồ? Đăng ký qua Page — không đăng ký qua comment nhóm nữa</b>
-    <div class="meta">Bấm nút bên dưới, Messenger của Page <b>“Chợ online CưMgar”</b> sẽ mở ra — bà con <b>gửi tin nhắn vào hộp thư của Page</b> đủ các thông tin: <b>Tên quán / tin + Mục (Quán ăn / Đồ uống / Ăn Vặt / Bất động sản / Khác — chọn nhiều mục cũng được) + Địa chỉ + SĐT + Giờ mở cửa (nếu có)</b>. Muốn ghim <b>đúng vị trí 100%</b> thì gửi kèm <b>vị trí ghim</b>: trong Messenger bấm dấu + → Vị trí → gửi vị trí quán, hoặc gửi link ghim Google Maps của quán — có vị trí này admin ghim đúng ngay, không phải ghi “vị trí tương đối” nữa. Admin nhận tin ngay trong hộp thư Page, gom lại và ghim lên bản đồ theo đợt cập nhật nhé ạ.</div>
+    <b>Muốn lên bản đồ? Điền Form đăng ký — nhanh, không lo trôi tin</b>
+    <div class="meta">Bấm nút bên dưới và điền form: <b>Tên quán / tin + Mục (Quán ăn / Đồ uống / Ăn Vặt / Bất động sản / Khác — chọn nhiều mục cũng được) + Địa chỉ + SĐT + Giờ mở cửa (nếu có)</b>. Trong form có ô <b>“Link vị trí Google Maps”</b> — dán link vị trí quán vào đó thì admin ghim <b>đúng 100%</b>, không có thì chỉ ghim tương đối theo địa chỉ. Câu trả lời tự chạy về bảng quản lý của admin, admin ghim lên bản đồ theo đợt cập nhật nhé ạ.</div>
     <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap">
-      <a href="https://m.me/61596646239839" target="_blank" rel="noopener" style="background:#f36c14;color:#fff;padding:11px 16px;border-radius:8px;font-weight:700;font-size:15px;text-decoration:none">💬 Nhắn tin cho Page để đăng ký</a>
+      <a href="https://forms.gle/gM7Lhg3j9oAELodS9" target="_blank" rel="noopener" style="background:#f36c14;color:#fff;padding:11px 16px;border-radius:8px;font-weight:700;font-size:15px;text-decoration:none">📝 Điền Form đăng ký lên bản đồ</a>
       <a href="https://www.facebook.com/profile.php?id=61596646239839" target="_blank" rel="noopener" style="background:#fff;color:#c14e00;border:1.5px solid #f36c14;padding:11px 16px;border-radius:8px;font-weight:700;font-size:15px;text-decoration:none">Mở Page “Chợ online CưMgar”</a>
     </div>
   </div>
@@ -145,15 +145,15 @@
 <script>
   // Nền bản đồ TRỰC TIẾP từ Esri World Street Map — tải nét ở mọi mức zoom, không bị chặn
   // trên mạng của bà con (đã kiểm chứng 30/11/2026; OpenStreetMap gốc bị chặn, ảnh tĩnh cũ bị mờ khi phóng to).
-  var map = L.map('map', { maxZoom: 18, minZoom: 13, zoomDelta: 0.5 });
+  var map = L.map('map', { maxZoom: 17, minZoom: 11, zoomDelta: 0.5 });
   L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
     attribution: '© Esri, OpenStreetMap contributors',
     detectRetina: true,
-    maxZoom: 18
+    maxZoom: 17
   }).addTo(map);
   // Khung nhìn mặc định: giữa thị trấn Quảng Phú (ghim Thu Trang Vũ đã bỏ 30/11 theo lệnh Vinh vì sai vị trí — chờ shop gửi vị trí đúng)
   map.setView([12.82950, 108.08300], 14);
-  map.setMaxBounds([[12.68, 107.92], [12.98, 108.24]]);
+  map.setMaxBounds([[12.55, 107.80], [13.10, 108.35]]);
 
   // 1 quán có thể có NHIỀU tag — vd Ủn Foody vừa trà sữa, vừa ăn vặt, vừa quán ăn
   var shops = [
