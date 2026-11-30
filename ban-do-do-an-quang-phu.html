@@ -147,7 +147,9 @@
   // trên mạng của bà con (đã kiểm chứng 30/11/2026; OpenStreetMap gốc bị chặn, ảnh tĩnh cũ bị mờ khi phóng to).
   var map = L.map('map', { maxZoom: 18, minZoom: 13, zoomDelta: 0.5 });
   L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
-    attribution: '© Esri, OpenStreetMap contributors'
+    attribution: '© Esri, OpenStreetMap contributors',
+    detectRetina: true,
+    maxZoom: 18
   }).addTo(map);
   // Khung nhìn mặc định: giữa thị trấn Quảng Phú (ghim Thu Trang Vũ đã bỏ 30/11 theo lệnh Vinh vì sai vị trí — chờ shop gửi vị trí đúng)
   map.setView([12.82950, 108.08300], 14);
